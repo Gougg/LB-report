@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="stats">
+  <div>Total cas: {{ total }}</div><div>À revoir: {{ to_review }}</div><div>Approuvés: {{ approved }}</div><div>Exportés: {{ exported }}</div>
+</section>
+<section>
+<h2>Par niveau</h2>
+<ul>{% for k,v in by_level.items() %}<li>{{ k or 'unknown' }}: {{ v }}</li>{% endfor %}</ul>
+</section>
+<section>
+<h2>Cas</h2>
+<form method="get" action="/cases"><input name="q" placeholder="Recherche"/><select name="status"><option value="">Tous</option><option>new</option><option>approved</option><option>rejected</option></select><button>Filtrer</button></form>
+<table><tr><th>ID</th><th>Titre</th><th>Score</th><th>Niveau</th><th>Statut</th></tr>
+{% for c in cases %}<tr><td><a href="/cases/{{ c.id }}">{{ c.id }}</a></td><td>{{ c.title }}</td><td>{{ c.suspicion_score }}</td><td>{{ c.suspicion_level }}</td><td>{{ c.status }}</td></tr>{% endfor %}
+</table>
+</section>
+{% endblock %}

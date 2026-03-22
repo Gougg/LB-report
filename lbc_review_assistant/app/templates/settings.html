@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Paramètres</h2>
+<p>Mode endpoint interne: {% if internal_enabled %}Activé{% else %}Désactivé / review only{% endif %}</p>
+<h3>Pondérations (defaults)</h3>
+<ul>{% for k,v in weights.items() %}<li>{{ k }}: {{ v }}</li>{% endfor %}</ul>
+<p>Les pondérations peuvent être surchargées via <code>SCORE_WEIGHTS_JSON</code> (hypothèse documentée).</p>
+{% endblock %}
