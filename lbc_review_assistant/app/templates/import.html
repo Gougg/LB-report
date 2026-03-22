@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Import manuel</h2>
+<form method="post" action="/import/manual">
+  <input name="listing_url" placeholder="listing_url"/>
+  <input name="title" placeholder="title"/>
+  <textarea name="description" placeholder="description"></textarea>
+  <input name="seller_name" placeholder="seller_name"/>
+  <input name="seller_phone" placeholder="seller_phone"/>
+  <button>Importer</button>
+</form>
+<p>Pour CSV/JSON/HTML, utiliser la CLI Typer.</p>
+{% endblock %}

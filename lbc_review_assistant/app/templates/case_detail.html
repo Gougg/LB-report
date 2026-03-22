@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cas #{{ case.id }}</h2>
+<p><strong>Titre:</strong> {{ case.title }}</p>
+<p><strong>Description:</strong> {{ case.description }}</p>
+<p><strong>URL:</strong> <a href="{{ case.listing_url }}">{{ case.listing_url }}</a></p>
+<p><strong>Score:</strong> {{ case.suspicion_score }} ({{ case.suspicion_level }})</p>
+<p><strong>Vendeur:</strong> {{ case.seller.seller_name if case.seller else 'N/A' }} / {{ case.seller.seller_phone_normalized if case.seller else '' }}</p>
+<h3>Preuves</h3>
+<ul>{% for e in case.evidence_items %}<li>{{ e.evidence_type }}: {{ e.evidence_value }} ({{ e.confidence }})</li>{% endfor %}</ul>
+<h3>Commentaire préparé (v{{ case.comment_version }})</h3>
+<form method="post" action="/cases/{{ case.id }}/comment"><textarea name="prepared_comment" rows="5">{{ case.prepared_comment or '' }}</textarea><button>Sauver commentaire</button></form>
+<form method="post" action="/cases/{{ case.id }}/status" class="inline"><input type="hidden" name="status" value="approved"><button>Marquer approuvé</button></form>
+<form method="post" action="/cases/{{ case.id }}/status" class="inline"><input type="hidden" name="status" value="rejected"><button>Marquer rejeté</button></form>
+<button onclick="navigator.clipboard.writeText(document.querySelector('textarea[name=prepared_comment]').value)">Copier commentaire</button>
+{% if internal_enabled %}
+<form method="post" action="/api/cases/{{ case.id }}/send-internal?dry_run=true" class="inline"><button>Envoyer endpoint interne</button></form>
+{% else %}
+<p>Mode review only (endpoint interne non configuré).</p>
+{% endif %}
+{% endblock %}
